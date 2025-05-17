@@ -17,6 +17,10 @@ class Category(models.Model):
     description = models.TextField(blank=True)
     is_active = models.BooleanField(default=True)
 
+    class Meta:
+        managed = False  # Django won't create or alter this table
+        db_table = 'Category'  # Match exact MySQL table name
+
     def __str__(self):
         return self.name
 
@@ -36,6 +40,10 @@ class Product(models.Model):
     created_at = models.DateTimeField(auto_now_add=True)
     updated_at = models.DateTimeField(auto_now=True)
 
+    # class Meta:
+    #     managed = False  # Django won't create or alter this table
+    #     db_table = 'Product'  # Match exact MySQL table name
+
     def __str__(self):
         return self.name
 
@@ -50,6 +58,10 @@ class Address(models.Model):
     country = models.CharField(max_length=100)
     is_default = models.BooleanField(default=False)
 
+    class Meta:
+        managed = False  # Django won't create or alter this table
+        db_table = 'Address'  # Match exact MySQL table name
+
     def __str__(self):
         return f"{self.address_line1}, {self.city}"
 
@@ -62,6 +74,10 @@ class Order(models.Model):
     total_price = models.DecimalField(max_digits=10, decimal_places=2, default=0)
     placed_at = models.DateTimeField(default=now)
 
+    class Meta:
+        managed = False  # Django won't create or alter this table
+        db_table = 'Order'  # Match exact MySQL table name
+
     def __str__(self):
         return f"Order {self.order_number}"
 
@@ -71,6 +87,10 @@ class OrderItem(models.Model):
     product = models.ForeignKey(Product, on_delete=models.CASCADE)
     quantity = models.PositiveIntegerField(default=1)
     price_at_order = models.DecimalField(max_digits=10, decimal_places=2)
+
+    class Meta:
+        managed = False  # Django won't create or alter this table
+        db_table = 'OrderItem'  # Match exact MySQL table name
 
     def __str__(self):
         return f"{self.product.name} x{self.quantity}"
@@ -85,6 +105,8 @@ class Review(models.Model):
 
     class Meta:
         unique_together = ('user', 'product')  # one review per product per user
+        managed = False  # Django won't create or alter this table
+        db_table = 'Review'  # Match exact MySQL table name
 
     def __str__(self):
         return f"{self.user.username} - {self.product.name} ({self.rating})"

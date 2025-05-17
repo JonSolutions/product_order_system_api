@@ -14,25 +14,34 @@ def get_token():
     }
     login_to_api = requests.post(tokenURL, json=data)
     access_token = login_to_api.json()['access']
+    refresh_token = login_to_api.json()['refresh']
     headers = {
         'Content-Type' : 'application/json',
         'Authorization': 'Bearer ' + access_token
     }
-    return headers
+    return headers, refresh_token
 
 def get_categories():
-    header = get_token()
+    header, refresh_token = get_token()
     print(header)
     categories = requests.get(categoriesURL, headers=header)
-    all_categories = categories.json()
+    if categories.status_code != 200:
+        all_categories = categories.json()
+        print(all_categories)
+    else:
+        print(str(categories.status_code) + ' ' + categories.reason)
 
 get_categories()
 
 def get_products():
-    header = get_token()
+    header, refresh_token = get_token()
     print(header)
+    print(f'Refresh Token: {refresh_token}')
     products = requests.get(productsURL, headers=header)
-    all_products = products.json()
-    print(all_products)
+    if products.status_code != 200:
+        all_products = products
+        print(all_products)
+    else:
+        print(str(products.status_code) + '' + products.reason)
 
 get_products()
