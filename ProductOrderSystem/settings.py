@@ -30,6 +30,8 @@ DEBUG = True
 ALLOWED_HOSTS = [
     'localhost',
     '127.0.0.1',
+    'https://josef-product-order-system-api.onrender.com',
+    'josef-product-order-system-api.onrender.com'
 ]
 
 
