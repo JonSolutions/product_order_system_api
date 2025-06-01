@@ -87,11 +87,11 @@ DATABASES = {
     # },
 "default": {
         "ENGINE": "django.db.backends.mysql",
-        "NAME": "product_order_system",
-        "USER": "root",
-        "PASSWORD": "@Joseph84",
-        "HOST": "localhost",
-        "PORT": "3306",
+        "NAME": os.environ['DB_NAME'],
+        "USER": os.environ['DB_USER'],
+        "PASSWORD": os.environ['DB_PASSWORD'],
+        "HOST": os.environ['DB_HOST'],
+        "PORT": os.environ.get('DB_PORT', '3306'),
     },
 }
 
