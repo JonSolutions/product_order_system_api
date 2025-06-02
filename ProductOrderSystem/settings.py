@@ -11,6 +11,7 @@ https://docs.djangoproject.com/en/5.2/ref/settings/
 """
 import os
 from pathlib import Path
+import dj_database_url
 
 import django
 
@@ -82,20 +83,39 @@ WSGI_APPLICATION = 'ProductOrderSystem.wsgi.application'
 # Database
 # https://docs.djangoproject.com/en/5.2/ref/settings/#databases
 
-DATABASES = {
-    'default': {
-        'ENGINE': 'django.db.backends.sqlite3',
-        'NAME': BASE_DIR / 'db.sqlite3',
-    },
-# "default": {
-#         "ENGINE": "django.db.backends.mysql",
-#         "NAME": os.environ['DB_NAME'],
-#         "USER": os.environ['DB_USER'],
-#         "PASSWORD": os.environ['DB_PASSWORD'],
-#         "HOST": os.environ['DB_HOST'],
-#         "PORT": os.environ.get('DB_PORT', '3306'),
+# DATABASES = {
+#     'default': {
+#         'ENGINE': 'django.db.backends.sqlite3',
+#         'NAME': BASE_DIR / 'db.sqlite3',
 #     },
-}
+# # "default": {
+# #         "ENGINE": "django.db.backends.mysql",
+# #         "NAME": os.environ['DB_NAME'],
+# #         "USER": os.environ['DB_USER'],
+# #         "PASSWORD": os.environ['DB_PASSWORD'],
+# #         "HOST": os.environ['DB_HOST'],
+# #         "PORT": os.environ.get('DB_PORT', '3306'),
+# #     },
+# }
+
+# Use PostgreSQL if RENDER environment variable is set
+if os.environ.get('RENDER'):
+    DATABASES = {
+        'default': dj_database_url.config(
+            default=os.environ.get('DATABASE_URL'),
+            conn_max_age=600,
+            ssl_require=True
+        )
+    }
+else:
+    # Fallback to SQLite for local development
+    DATABASES = {
+        'default': {
+            'ENGINE': 'django.db.backends.sqlite3',
+            'NAME': BASE_DIR / 'db.sqlite3',
+        }
+    }
+
 
 
 # Password validation
