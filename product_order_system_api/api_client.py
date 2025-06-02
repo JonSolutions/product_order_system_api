@@ -349,26 +349,26 @@ if __name__ == '__main__':
 
     client.Categories.get_categories('admin','admin')
     client.Categories.create_category('admin', 'admin', _category_data)
-    client.Categories.update_category('admin', 'admin', _category_data, 4)
+    # client.Categories.update_category('admin', 'admin', _category_data, 4)
     # client.Categories.delete_category('admin', 'admin', 1)
 
-    client.Products.get_products('admin','admin')
-    client.Products.create_product('admin', 'admin', _product_data)
-    client.Products.update_product('admin', 'admin', _product_data, 1)
-    # client.Products.delete_category('admin', 'admin', 1)
-
-    client.Addresses.get_addresses('admin','admin')
-    client.Addresses.create_address('admin', 'admin', _category_data)
-    client.Addresses.update_address('admin', 'admin', _category_data, 1)
-    # client.Address.delete_address('admin', 'admin', 1)
-
-    client.Orders.get_orders('admin','admin')
-    client.Orders.create_order('admin', 'admin', _order_data)
-    client.Orders.update_order('admin', 'admin', _order_data, 1)
-    # client.Orders.delete_category('admin', 'admin', 1)
-
-    client.Order_items.get_order_items('admin','admin')
-    client.Order_items.create_order_item('admin', 'admin', _order_item_data)
-    client.Order_items.update_order_item('admin', 'admin', _order_item_data, 1)
-    # client.Order_items.delete_order_item('admin', 'admin', 1)
-
+    # client.Products.get_products('admin','admin')
+    # client.Products.create_product('admin', 'admin', _product_data)
+    # client.Products.update_product('admin', 'admin', _product_data, 1)
+    # # client.Products.delete_category('admin', 'admin', 1)
+    #
+    # client.Addresses.get_addresses('admin','admin')
+    # client.Addresses.create_address('admin', 'admin', _category_data)
+    # client.Addresses.update_address('admin', 'admin', _category_data, 1)
+    # # client.Address.delete_address('admin', 'admin', 1)
+    #
+    # client.Orders.get_orders('admin','admin')
+    # client.Orders.create_order('admin', 'admin', _order_data)
+    # client.Orders.update_order('admin', 'admin', _order_data, 1)
+    # # client.Orders.delete_category('admin', 'admin', 1)
+    #
+    # client.Order_items.get_order_items('admin','admin')
+    # client.Order_items.create_order_item('admin', 'admin', _order_item_data)
+    # client.Order_items.update_order_item('admin', 'admin', _order_item_data, 1)
+    # # client.Order_items.delete_order_item('admin', 'admin', 1)
+    #
